@@ -1,0 +1,13 @@
+from pyspark.sql import SparkSession
+from pyspark.sql.fuction import *
+
+spark=SparkSession.builder.appName("FirstApp").getOrCreate()
+
+df=spark.read.options(header =true, inferaSchema =true).format("CSV").load("filestorage/tables/inputfiel.csv)
+
+df.show()
+display(df)
+df.printSchema()
+
+df1=df.select("ID","Name","Phone")
+df1.show()
